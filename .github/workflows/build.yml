@@ -15,7 +15,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
       - run: mkdir -p www && cp index.html www/index.html
       - run: npm install
       - run: npx cap add android
