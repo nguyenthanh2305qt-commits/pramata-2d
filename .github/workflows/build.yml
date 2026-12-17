@@ -15,7 +15,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v5
       - run: mkdir -p www && cp index.html www/index.html
       - run: npm install
       - run: npx cap add android
@@ -26,7 +26,7 @@ jobs:
             for n in ic_launcher ic_launcher_round ic_launcher_foreground; do cp icon.png $d/$n.png; done
           done
       - run: cd android && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: pramata-2d-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
